@@ -1,0 +1,4 @@
+# Static site: plain HTML in Well/, no framework, no dependencies, no build step.
+[build]
+  publish = "Well"
+  command = ""
