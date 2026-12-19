@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#050a18">
+<title>Something is waiting…</title>
+<style>
+:root{--night:#050a18;--dusk:#0f1d3f;--gold:#ffb85c;--gold-hi:#ffe2b0;--ink:#f6ecd8;--muted:#b4b9c9;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;--f:1;--hold:0}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--night);color:var(--ink);font-family:var(--serif);overflow:hidden;-webkit-text-size-adjust:100%}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px;border-radius:12px}
+.sky{position:fixed;inset:0;background:
+ radial-gradient(1.2px 1.2px at 12% 18%,#fff9 98%,#0000),radial-gradient(1px 1px at 78% 12%,#fff8 98%,#0000),radial-gradient(1.4px 1.4px at 90% 40%,#fff7 98%,#0000),radial-gradient(1px 1px at 30% 8%,#fff7 98%,#0000),radial-gradient(1.2px 1.2px at 56% 22%,#fff6 98%,#0000),radial-gradient(1px 1px at 5% 55%,#fff5 98%,#0000),
+ radial-gradient(120% 55% at 50% 108%,#1b3270 0,#0f1d3f 38%,#0000 70%),var(--night)}
+main{position:relative;min-height:100%;display:grid;place-content:center;justify-items:center;gap:clamp(10px,2.4vh,20px);text-align:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+.lantern{position:relative;width:clamp(120px,26vmin,190px);aspect-ratio:3/5;border:0;padding:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;margin-bottom:clamp(4px,2vh,16px)}
+.halo{position:absolute;left:50%;top:56%;width:min(150vmin,980px);aspect-ratio:1;translate:-50% -50%;pointer-events:none;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,184,92,.5) 0,rgba(255,146,48,.2) 22%,rgba(255,120,40,.06) 42%,#0000 62%);
+ transform:scale(calc(.5 + .12*var(--f) + .22*var(--hold) + var(--bloom,0)));opacity:calc(.62 + .3*var(--f) + .18*var(--hold))}
+.lantern svg{position:relative;width:100%;height:100%;overflow:visible;transition:transform .18s cubic-bezier(.3,1.5,.5,1)}
+.lantern:active svg{transform:scale(.96)}
+.flame{transform-origin:60px 150px;transform:scale(calc(.94 + .08*var(--f) + .12*var(--hold)),calc(.9 + .16*var(--f) + .2*var(--hold)))}
+.ember{position:absolute;left:50%;bottom:48%;width:3px;height:3px;border-radius:50%;background:var(--gold-hi);opacity:0;animation:rise 6s linear infinite}
+.ember:nth-of-type(2){margin-left:-22px;animation-delay:-2s;animation-duration:7.5s}.ember:nth-of-type(3){margin-left:20px;animation-delay:-4.2s;animation-duration:6.6s}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}12%{opacity:.8}100%{opacity:0;transform:translate(14px,-120px)}}
+h1{position:relative;margin:0;font-weight:500;font-style:italic;font-size:clamp(26px,5.4vmin,44px);line-height:1.2;letter-spacing:.01em;max-width:18ch;text-wrap:balance}
+.for{position:relative;margin:-4px 0 0;color:var(--gold-hi);font-size:clamp(17px,2.6vmin,22px);overflow-wrap:anywhere;max-width:28ch}
+.count{position:relative;display:flex;gap:clamp(10px,3vmin,24px);margin:clamp(6px,2vh,16px) 0 0;font-family:var(--sans)}
+.count div{min-width:clamp(56px,13vmin,88px)}
+.count b{display:block;font-weight:600;font-size:clamp(28px,6.4vmin,52px);line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.count span{display:block;margin-top:6px;font-size:clamp(13px,2vmin,16px);color:var(--muted)}
+.when{position:relative;margin:0;font-family:var(--sans);font-size:clamp(14px,2.1vmin,17px);color:var(--muted);max-width:34ch}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.late{position:relative;font-family:var(--sans);max-width:36ch}
+.late p{margin:0 0 14px;color:var(--ink);font-size:clamp(16px,2.4vmin,19px);line-height:1.5}
+.btn{font:600 16px var(--sans);color:#2a1700;background:var(--gold);border:0;border-radius:999px;min-height:48px;padding:0 28px;cursor:pointer;transition:transform .15s cubic-bezier(.3,1.5,.5,1)}
+.btn:active{transform:scale(.95)}
+[hidden]{display:none!important}
+body.open .count,body.open .when,body.open h1,body.open .for{opacity:0;transition:opacity .6s ease}
+body.open{--bloom:.45}
+.halo,.flame{transition:transform .4s ease-out}
+@media (prefers-reduced-motion:reduce){.ember{display:none}.halo,.flame,.lantern svg,.btn{transition:none}body.open{--bloom:.2}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<main id="stage">
+  <button class="lantern" id="lantern" type="button" aria-label="Lantern. Press and hold to make it glow brighter">
+    <span class="halo" aria-hidden="true"></span>
+    <span class="ember" aria-hidden="true"></span><span class="ember" aria-hidden="true"></span><span class="ember" aria-hidden="true"></span>
+    <svg viewBox="0 0 120 200" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".16"/><stop offset=".5" stop-color="#ffcf8a" stop-opacity=".34"/><stop offset="1" stop-color="#ffcf8a" stop-opacity=".14"/></linearGradient>
+        <radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a2a"/></radialGradient>
+      </defs>
+      <path d="M44 34Q60 -4 76 34" fill="none" stroke="#7a5430" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M38 34h44l-8 14H46z" fill="#2b1d12" stroke="#7a5430" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M46 48h28l8 22v70l-8 18H46l-8-18V70z" fill="url(#gl)" stroke="#8a6238" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M52 50v106M68 50v106" stroke="#8a6238" stroke-width="1.4" opacity=".55"/>
+      <g class="flame"><path d="M60 152C47 142 49 118 60 98c3 12 13 22 10 40-1 8-5 12-10 14z" fill="url(#fl)"/><ellipse cx="60" cy="136" rx="4" ry="9" fill="#fffdf2" opacity=".9"/></g>
+      <rect x="54" y="150" width="12" height="8" rx="2" fill="#2b1d12"/>
+      <path d="M35 158h50l4 12H31z" fill="#2b1d12" stroke="#7a5430" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <h1>Something is waiting for you…</h1>
+  <p class="for" id="for" hidden></p>
+  <div class="count" id="count" aria-hidden="true">
+    <div><b id="cd">0</b><span>days</span></div><div><b id="ch">00</b><span>hours</span></div><div><b id="cm">00</b><span>minutes</span></div><div><b id="cs">00</b><span>seconds</span></div>
+  </div>
+  <p class="when" id="when"></p>
+  <p class="sr" id="live" role="status" aria-live="polite"></p>
+  <div class="late" id="late" hidden>
+    <p>Your surprise is open, but the last pieces are still being wrapped. Try again in a moment.</p>
+    <button class="btn" id="retry" type="button">Try again</button>
+  </div>
+</main>
+<script>
+(function () {
+'use strict';
+
+/* ---- New Year link contract: copied unchanged from the Gift (src/gift/00-contract.js) ---- */
+var NY_YEAR = 2027;
+var NY_STR = '2027-01-01';
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function parseYMD(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof s === 'string' ? s : '');
+  if (!m) return null;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  var t = new Date(y, mo - 1, d);
+  if (t.getFullYear() !== y || t.getMonth() !== mo - 1 || t.getDate() !== d) return null;
+  return { y: y, m: mo, d: d };
+}
+function newYear() { return new Date(NY_YEAR, 0, 1, 0, 0, 0, 0); }
+function unlockAt(D) {
+  var p = parseYMD(D);
+  if (!p) return newYear();
+  if (D >= NY_STR) return newYear();
+  return new Date(p.y, p.m - 1, p.d - 1, 18, 0, 0, 0);
+}
+/* ---- end of contract ---- */
+
+var $ = function (id) { return document.getElementById(id); };
+var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+var offset = 0, timer = 0, isOpen = false, last = '';
+
+/* Link: #v=1&d=YYYY-MM-DD&n=<name>. Anything missing or invalid falls back to New Year. */
+var P = new URLSearchParams(location.hash.replace(/^#/, ''));
+var D = parseYMD(P.get('d') || '') ? P.get('d') : '';
+var name = (P.get('n') || '').trim().slice(0, 40);
+var target = unlockAt(D).getTime();
+if (name) { $('for').textContent = 'for ' + name; $('for').hidden = false; }
+try { $('when').textContent = 'Opens ' + new Date(target).toLocaleString([], { dateStyle: 'full', timeStyle: 'short' }) + '.'; } catch (e) { }
+
+/* Time: her clock, unless the server's Date header disagrees by more than a day, then the server wins. */
+function now() { return Date.now() + offset; }
+function syncTime() {
+  if (location.protocol === 'file:' || !window.fetch) return Promise.resolve();
+  var ac = window.AbortController ? new AbortController() : null, t0 = Date.now();
+  var to = setTimeout(function () { ac && ac.abort(); }, 4000);
+  return fetch(location.pathname + location.search, { method: 'HEAD', cache: 'no-store', signal: ac ? ac.signal : undefined })
+    .then(function (r) {
+      clearTimeout(to);
+      var s = Date.parse(r.headers.get('Date')); if (!isFinite(s)) return;
+      var diff = s - (t0 + Date.now()) / 2;
+      if (Math.abs(diff) > 864e5) offset = diff;
+    }).catch(function () { clearTimeout(to); });
+}
+
+function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+function tick() {
+  var left = target - now();
+  if (left <= 0) { clearInterval(timer); return unlock(true); }
+  var s = Math.floor(left / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  $('cd').textContent = d; $('ch').textContent = pad(h); $('cm').textContent = pad(m); $('cs').textContent = pad(s % 60);
+  var say = 'Opens in ' + plural(d, 'day') + ', ' + plural(h, 'hour') + ' and ' + plural(m, 'minute') + '.';
+  if (say !== last && (s % 60 === 0 || !last)) { last = say; $('live').textContent = say; }   // announced once a minute, not every second
+}
+
+/* Opening: a soft 0.4 s bloom (never a strobe), then the real content is fetched. Nothing of it exists on this page before now. */
+function unlock(withBloom) {
+  if (isOpen) return; isOpen = true;
+  $('count').hidden = true; $('when').hidden = true;
+  document.body.classList.add('open');
+  $('live').textContent = 'The lantern is lit. Opening your surprise.';
+  setTimeout(load, withBloom && !calm ? 1400 : 200);
+}
+function load() {
+  $('late').hidden = true;
+  var old = document.getElementById('site-js'); if (old) old.remove();
+  var s = document.createElement('script'); s.id = 'site-js'; s.src = 'content/site.js?v=1&t=' + Date.now();
+  s.onload = function () {
+    if (window.NYSite && typeof window.NYSite.mount === 'function') {
+      try { window.NYSite.mount({ root: document.body, name: name, date: D, lantern: $('lantern') }); return; } catch (e) { console.error(e); }
+    }
+    fail();
+  };
+  s.onerror = fail;
+  document.head.appendChild(s);
+}
+function fail() { $('late').hidden = false; $('retry').focus({ preventScroll: true }); }
+$('retry').addEventListener('click', load);
+
+/* Lantern: flame flicker from smoothed noise, and a hold that makes it glow brighter. */
+var hold = 0, holdT = 0, fl = 1, flT = 1, nextN = 0, tPrev = 0;
+function setHold(v) { holdT = v; }
+var L = $('lantern');
+L.addEventListener('pointerdown', function () { setHold(1); });
+['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (ev) { L.addEventListener(ev, function () { setHold(0); }); });
+L.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setHold(1); } });
+L.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') setHold(0); });
+L.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+function glow(ts) {
+  if (!document.hidden) {
+    var dt = Math.min(0.1, (ts - tPrev) / 1000 || 0.016); tPrev = ts;
+    if (ts > nextN) { flT = 0.35 + Math.random() * 0.65; nextN = ts + 90 + Math.random() * 160; }
+    fl += (flT - fl) * Math.min(1, dt * 9); hold += (holdT - hold) * Math.min(1, dt * (holdT ? 6 : 3));
+    var st = document.documentElement.style; st.setProperty('--f', fl.toFixed(3)); st.setProperty('--hold', hold.toFixed(3));
+  }
+  requestAnimationFrame(glow);
+}
+if (calm) document.documentElement.style.setProperty('--f', '.7'); else requestAnimationFrame(glow);
+
+window.addEventListener('hashchange', function () { location.reload(); });
+syncTime().then(function () { tick(); if (!isOpen) timer = setInterval(tick, 250); });
+})();
+</script>
+</body>
+</html>
